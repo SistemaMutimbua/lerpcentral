@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LERP • Painel do Fundador</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <header class="bg-blue-900 text-white p-4 shadow-md">
+        <h1 class="text-2xl font-bold">Painel do Fundador</h1>
+    </header>
+
+    <main class="p-6">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <!-- Card Escolas -->
+            <div class="bg-white rounded-2xl shadow-md p-6">
+                <h3 class="text-lg font-semibold">Escolas Registradas</h3>
+                <p class="text-3xl mt-2 font-bold">{{ schools_count }}</p>
+            </div>
+
+            <!-- Card Usuários -->
+            <div class="bg-white rounded-2xl shadow-md p-6">
+                <h3 class="text-lg font-semibold">Usuários da Central</h3>
+                <p class="text-3xl mt-2 font-bold">{{ users_count }}</p>
+            </div>
+
+            <!-- Card Licenças -->
+            <div class="bg-white rounded-2xl shadow-md p-6">
+                <h3 class="text-lg font-semibold">Licenças Ativas</h3>
+                <p class="text-3xl mt-2 font-bold">{{ licenses_count }}</p>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Lista de escolas recentes -->
+            <div class="bg-white rounded-2xl shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-4">Últimas Escolas Registradas</h3>
+                <ul class="list-disc list-inside">
+                    {% for school in schools %}
+                        <li>
+                            {{ school.name }} - {{ school.status }} - Licença: {{ school.license_type }}
+                        </li>
+                    {% empty %}
+                        <li>Nenhuma escola registrada</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Lista de usuários da central -->
+            <div class="bg-white rounded-2xl shadow-md p-6">
+                <h3 class="text-lg font-semibold mb-4">Usuários da Central</h3>
+                <ul class="list-disc list-inside">
+                    {% for user in central_users %}
+                        <li>
+                            {{ user.user.username }} - {{ user.role }}
+                        </li>
+                    {% empty %}
+                        <li>Nenhum usuário registrado</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+
+        <section class="mt-6 bg-white rounded-2xl shadow-md p-6">
+            <h3 class="text-lg font-semibold mb-4">Últimas Licenças</h3>
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Escola</th>
+                        <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Tipo</th>
+                        <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Preço</th>
+                        <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Desconto</th>
+                        <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Validade</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for license in licenses %}
+                        <tr>
+                            <td class="px-4 py-2">{{ license.school.name }}</td>
+                            <td class="px-4 py-2">{{ license.type }}</td>
+                            <td class="px-4 py-2">{{ license.price }}</td>
+                            <td class="px-4 py-2">{{ license.discount }}%</td>
+                            <td class="px-4 py-2">{{ license.start_date }} → {{ license.end_date }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="px-4 py-2 text-center">Nenhuma licença registrada</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

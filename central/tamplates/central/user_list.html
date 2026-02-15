@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LERP • Usuários da Central</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <header class="bg-blue-900 text-white p-4 shadow-md">
+        <h1 class="text-2xl font-bold">Usuários da Central</h1>
+    </header>
+
+    <main class="p-6">
+        <table class="min-w-full divide-y divide-gray-200 bg-white rounded-2xl shadow-md">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Username</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Nome</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Email</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Função</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for user in central_users %}
+                <tr>
+                    <td class="px-4 py-2">{{ user.user.username }}</td>
+                    <td class="px-4 py-2">{{ user.user.first_name }} {{ user.user.last_name }}</td>
+                    <td class="px-4 py-2">{{ user.user.email }}</td>
+                    <td class="px-4 py-2">{{ user.role }}</td>
+                    <td class="px-4 py-2">{{ user.user.is_active|yesno:"Ativo,Inativo" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="px-4 py-2 text-center">Nenhum usuário registrado</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

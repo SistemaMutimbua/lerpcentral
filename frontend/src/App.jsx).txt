@@ -1,0 +1,13 @@
+import React from "react";
+import FounderDashboard from "./pages/FounderDashboard";
+
+function App() {
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <header className="p-6 bg-blue-800 text-white text-2xl font-bold">Painel do Fundador</header>
+      <FounderDashboard />
+    </div>
+  );
+}
+
+export default App;

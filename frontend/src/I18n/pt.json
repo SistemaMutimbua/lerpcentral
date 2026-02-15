@@ -1,0 +1,9 @@
+{
+  "login": "Entrar",
+  "logout": "Sair",
+  "dashboard": "Painel",
+  "alunos": "Alunos",
+  "professores": "Professores",
+  "financeiro": "Financeiro",
+  "notificacoes": "Notificações"
+}

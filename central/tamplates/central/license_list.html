@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LERP • Licenças</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <header class="bg-blue-900 text-white p-4 shadow-md">
+        <h1 class="text-2xl font-bold">Licenças Registradas</h1>
+    </header>
+
+    <main class="p-6">
+        <table class="min-w-full divide-y divide-gray-200 bg-white rounded-2xl shadow-md">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Escola</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Tipo</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Preço</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Desconto</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Início</th>
+                    <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Fim</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for license in licenses %}
+                <tr>
+                    <td class="px-4 py-2">{{ license.school.name }}</td>
+                    <td class="px-4 py-2">{{ license.type }}</td>
+                    <td class="px-4 py-2">{{ license.price }}</td>
+                    <td class="px-4 py-2">{{ license.discount }}%</td>
+                    <td class="px-4 py-2">{{ license.start_date }}</td>
+                    <td class="px-4 py-2">{{ license.end_date }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="px-4 py-2 text-center">Nenhuma licença registrada</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

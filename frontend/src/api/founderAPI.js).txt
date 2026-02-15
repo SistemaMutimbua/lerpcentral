@@ -1,0 +1,81 @@
+import axios from "axios";
+
+/**
+ * Instância do Axios para o painel do fundador
+ */
+const founderAPI = axios.create({
+  baseURL: "http://localhost:8000/founder", // ajuste conforme backend
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+/**
+ * Configura token JWT globalmente
+ * @param {string} token - JWT do usuário
+ */
+export const setAuthToken = (token) => {
+  if (token) {
+    founderAPI.defaults.headers.Authorization = `Bearer ${token}`;
+  } else {
+    delete founderAPI.defaults.headers.Authorization;
+  }
+};
+
+/**
+ * Interceptor de requisição
+ * Aqui você pode adicionar logs ou modificar requisições antes de enviar
+ */
+founderAPI.interceptors.request.use(
+  (config) => {
+    // exemplo: log de debug
+    console.log(`[Axios Request] ${config.method.toUpperCase()} ${config.url}`);
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
+
+/**
+ * Interceptor de resposta
+ * Tratar erros globalmente
+ */
+founderAPI.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    // Aqui você pode tratar erros globalmente
+    if (!error.response) {
+      console.error("Erro de rede:", error);
+    } else {
+      console.error(`[Axios Error] ${error.response.status}: ${error.response.data}`);
+      // Exemplo: se token expirar, você pode redirecionar para login
+      if (error.response.status === 401) {
+        window.location.href = "/login";
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
+/**
+ * API Functions
+ */
+
+/** Busca dados do dashboard do fundador */
+export const getFounderDashboard = async () => {
+  const response = await founderAPI.get("/dashboard/");
+  return response.data;
+};
+
+/** Exemplo: buscar escolas */
+export const getSchools = async () => {
+  const response = await founderAPI.get("/schools/");
+  return response.data;
+};
+
+/** Exemplo: buscar usuários */
+export const getUsers = async () => {
+  const response = await founderAPI.get("/users/");
+  return response.data;
+};
